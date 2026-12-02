@@ -38,10 +38,6 @@ const HeaderGroupSelector = memo(({ currentSourceIdx, currentGroup, tab = "devic
 
         for (let sourceIdx = 0; sourceIdx < API_URLS.length; sourceIdx++) {
             for (const group of groups[sourceIdx]) {
-                if (sourceIdx === currentSourceIdx && group.id === currentGroup?.id) {
-                    continue;
-                }
-
                 elements.push({
                     value: group.friendly_name,
                     label: (
@@ -58,20 +54,17 @@ const HeaderGroupSelector = memo(({ currentSourceIdx, currentGroup, tab = "devic
         elements.sort((elA, elB) => elA.name.localeCompare(elB.name));
 
         return elements;
-    }, [groups, currentSourceIdx, currentGroup, tab]);
+    }, [groups, tab]);
+
+    const value = useMemo(
+        () => (currentGroup && currentSourceIdx !== undefined ? options.find((option) => option.value === currentGroup.friendly_name) : undefined),
+        [options, currentGroup, currentSourceIdx],
+    );
 
     return (
         <Select<SelectOption>
             unstyled
-            placeholder={
-                currentGroup && currentSourceIdx !== undefined ? (
-                    <>
-                        <SourceDot idx={currentSourceIdx} autoHide namePostfix=" – " /> {currentGroup.friendly_name}
-                    </>
-                ) : (
-                    t(($) => $.select_group)
-                )
-            }
+            defaultValue={value}
             aria-label={t(($) => $.select_group)}
             options={options}
             isSearchable

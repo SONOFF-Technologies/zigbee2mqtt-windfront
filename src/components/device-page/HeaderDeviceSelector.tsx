@@ -38,7 +38,7 @@ const HeaderDeviceSelector = memo(({ currentSourceIdx, currentDevice, tab = "inf
 
         for (let sourceIdx = 0; sourceIdx < API_URLS.length; sourceIdx++) {
             for (const device of devices[sourceIdx]) {
-                if (device.type === "Coordinator" || (sourceIdx === currentSourceIdx && device.ieee_address === currentDevice?.ieee_address)) {
+                if (device.type === "Coordinator") {
                     continue;
                 }
 
@@ -58,20 +58,17 @@ const HeaderDeviceSelector = memo(({ currentSourceIdx, currentDevice, tab = "inf
         elements.sort((elA, elB) => elA.name.localeCompare(elB.name));
 
         return elements;
-    }, [devices, currentSourceIdx, currentDevice, tab]);
+    }, [devices, tab]);
+
+    const value = useMemo(
+        () => (currentDevice && currentSourceIdx !== undefined ? options.find((option) => option.value === currentDevice.friendly_name) : undefined),
+        [options, currentDevice, currentSourceIdx],
+    );
 
     return (
         <Select<SelectOption>
             unstyled
-            placeholder={
-                currentDevice && currentSourceIdx !== undefined ? (
-                    <>
-                        <SourceDot idx={currentSourceIdx} autoHide namePostfix=" – " /> {currentDevice.friendly_name}
-                    </>
-                ) : (
-                    t(($) => $.select_device)
-                )
-            }
+            defaultValue={value}
             aria-label={t(($) => $.select_device)}
             options={options}
             isSearchable

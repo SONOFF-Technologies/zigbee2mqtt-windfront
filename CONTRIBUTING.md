@@ -1,5 +1,13 @@
 # Contributing
 
+> [!NOTE]
+> Contributions get harder to review with increased size, and the potential for breaks increases drastically.
+> Try to keep contributions on same aspect, and as small as possible.
+> For larger contributions, split into multiple pull requests when possible.
+
+> [!IMPORTANT]
+> [AI POLICY](AI_POLICY.md)
+
 ## Setup
 
 Installing npm dependencies
@@ -59,13 +67,16 @@ You can edit the JSON files directly from Github, using the [EN](./src/i18n/loca
 For example:
 
 en.json
+
 ```json
 {
     "common": {
         "action": "Action",
         [...]
 ```
+
 es.json
+
 ```json
 {
     "common": {

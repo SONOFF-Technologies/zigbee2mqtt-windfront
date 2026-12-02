@@ -112,7 +112,6 @@ interface AppActions {
     setReadyState: (sourceIdx: number, readyState: number) => void;
     /** @see setPendingRequestsCount for `pendingRequests` */
     updateWebSocketMetrics: (sourceIdx: number, delta: Omit<WebSocketMetrics, "pendingRequests">) => void;
-    resetWebSocketMetrics: (sourceIdx: number) => void;
     setPendingRequestsCount: (sourceIdx: number, pending: number) => void;
 
     //-- non source dependent
@@ -232,6 +231,7 @@ const makeInitialState = (): AppState => {
                     package: "zigbee2mqtt-windfront",
                     port: 8080,
                     base_url: "/",
+                    websocket_ping_interval: 30,
                 },
                 homeassistant: {
                     enabled: false,
@@ -439,7 +439,7 @@ export const useAppStore = create<AppState & AppActions>((set, _get, store) => (
             const prev = state.logs[sourceIdx];
             const total = prev.length + newEntries.length;
             const limitDrop = total > state.logsLimit ? total - state.logsLimit : 0;
-            const newLogs = prev.slice(limitDrop > 0 ? limitDrop : 0);
+            const newLogs = prev.slice(Math.max(limitDrop, 0));
             const newNotifications = Array.from(prevNotifications);
             const newToasts = Array.from(state.toasts);
             let addedToasts = false;
@@ -841,23 +841,6 @@ export const useAppStore = create<AppState & AppActions>((set, _get, store) => (
 
             return { webSocketMetrics: { ...state.webSocketMetrics, [sourceIdx]: updated } };
         }),
-    resetWebSocketMetrics: (sourceIdx) =>
-        set((state) => ({
-            webSocketMetrics: {
-                ...state.webSocketMetrics,
-                [sourceIdx]: {
-                    messagesSent: 0,
-                    bytesSent: 0,
-                    messagesReceived: 0,
-                    messagesBridge: 0,
-                    messagesDevice: 0,
-                    bytesReceived: 0,
-                    reconnects: 0,
-                    lastMessageTs: 0,
-                    pendingRequests: 0,
-                },
-            },
-        })),
     setPendingRequestsCount: (sourceIdx, pending) =>
         set((state) => ({
             webSocketMetrics: {
