@@ -60,12 +60,12 @@ export const RemoveDeviceModal = NiceModal.create(({ sourceIdx, device, removeDe
                 <CheckboxField label={t(($) => $.force_remove)} name="force" onChange={onDeviceRemovalParamChange} checked={removeParams.force} />
                 {/* <span className="text-xs opacity-50">{t(($) => $.force_remove_notice)}</span> */}
                 {/* <CheckboxField label={t(($) => $.block_join)} name="block" onChange={onDeviceRemovalParamChange} checked={removeParams.block} /> */}
-                <CheckboxField
+                {/* <CheckboxField
                     label={t(($) => $.keep_config)}
                     name="keepConfig"
                     onChange={onDeviceRemovalParamChange}
                     checked={removeParams.keepConfig}
-                />
+                /> */}
                 <CheckboxField
                     label={t(($) => $.clear_cache)}
                     name="clearCache"
